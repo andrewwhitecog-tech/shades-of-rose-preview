@@ -53,13 +53,13 @@ img{max-width:100%;height:auto;display:block}
 /* ==== Header ==== */
 header.topbar{position:sticky;top:0;z-index:50;background:rgba(248,242,232,0.96);border-bottom:1px solid var(--line);padding:0.8rem 2rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;backdrop-filter:blur(8px)}
 .brand{display:flex;align-items:center;text-decoration:none}
-.brand-logo{height:72px;width:auto}
+.brand-logo{height:64px;width:auto;max-width:460px}
 nav.topnav{display:flex;gap:2rem;font-size:0.84rem;font-weight:500;letter-spacing:1.4px;text-transform:uppercase}
 nav.topnav a{color:var(--ink-2);padding-bottom:3px;border-bottom:1px solid transparent;transition:all .15s}
 nav.topnav a:hover{color:var(--rose);border-color:var(--rose)}
 .cta-header{background:var(--rose);color:var(--cream);padding:0.8rem 1.4rem;border-radius:2px;font-weight:500;letter-spacing:1.5px;font-size:0.76rem;text-transform:uppercase;transition:background .15s}
 .cta-header:hover{background:var(--rose-deep);color:var(--cream)}
-@media(max-width:900px){nav.topnav{display:none} header.topbar{padding:0.7rem 1rem} .brand-logo{height:58px}}
+@media(max-width:900px){nav.topnav{display:none} header.topbar{padding:0.7rem 1rem} .brand-logo{height:46px;max-width:320px}}
 
 /* ==== Hero with map as centerpiece ==== */
 .hero{background:var(--cream);padding:4rem 2rem 5rem;position:relative}
@@ -132,6 +132,28 @@ section h2 em{font-style:italic;color:var(--rose)}
 .service-card ul{list-style:none;padding:0}
 .service-card li{font-size:0.88rem;padding:0.35rem 0;color:var(--ink-2);display:flex;align-items:flex-start;gap:0.6rem;line-height:1.5}
 .service-card li::before{content:'—';color:var(--rose);flex-shrink:0}
+
+/* ==== Resources / Education ==== */
+.resources{background:var(--ink);color:var(--cream);position:relative;overflow:hidden}
+.resources::before{content:'';position:absolute;top:-200px;right:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(178,40,64,0.18) 0%,transparent 70%);pointer-events:none}
+.resources h2{color:var(--cream)}
+.resources h2 em{color:var(--rose-dusty)}
+.resources .section-kicker{color:var(--rose-dusty)}
+.resources .section-lede{color:rgba(248,242,232,0.75)}
+.resources-grid{display:grid;grid-template-columns:2fr 1.2fr;gap:3rem;margin-top:3rem;align-items:start}
+@media(max-width:960px){.resources-grid{grid-template-columns:1fr;gap:2rem}}
+.video-frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:3px;overflow:hidden;border:1px solid rgba(248,242,232,0.12);box-shadow:0 24px 60px rgba(0,0,0,0.4)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-caption{font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(248,242,232,0.7);font-size:1rem;margin-top:1rem;line-height:1.55}
+.video-caption strong{color:var(--rose-dusty);font-weight:500;font-style:normal;letter-spacing:1px;text-transform:uppercase;font-size:0.78rem;display:block;margin-bottom:0.3rem}
+.resource-list{display:flex;flex-direction:column;gap:1rem}
+.resource-card{background:rgba(248,242,232,0.04);border:1px solid rgba(248,242,232,0.1);border-left:3px solid var(--rose-dusty);padding:1.4rem 1.4rem 1.3rem;border-radius:2px;text-decoration:none;color:var(--cream);display:block;transition:all .18s}
+.resource-card:hover{background:rgba(248,242,232,0.08);border-left-color:var(--cream);transform:translateX(4px);text-decoration:none;color:var(--cream)}
+.resource-card .kind{font-size:0.66rem;letter-spacing:3px;text-transform:uppercase;color:var(--rose-dusty);font-weight:600;margin-bottom:0.5rem}
+.resource-card .title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;line-height:1.25;margin-bottom:0.4rem}
+.resource-card .desc{font-size:0.82rem;color:rgba(248,242,232,0.65);line-height:1.5}
+.resource-card::after{content:'→';float:right;color:var(--rose-dusty);font-size:1.3rem;margin-top:-1.6rem;transition:transform .18s}
+.resource-card:hover::after{transform:translateX(4px);color:var(--cream)}
 
 /* ==== Gallery ==== */
 .gallery{background:var(--cream-2)}
@@ -256,6 +278,7 @@ footer{background:var(--ink);color:var(--cream);padding:4rem 2rem 2rem}
   <nav class="topnav">
     <a href="#map">Where We've Been</a>
     <a href="#services">Services</a>
+    <a href="#resources">Lead-Safe</a>
     <a href="#work">Gallery</a>
     <a href="#team">Team</a>
     <a href="#area">Service Area</a>
@@ -362,6 +385,59 @@ footer{background:var(--ink);color:var(--cream);padding:4rem 2rem 2rem}
   </div>
 </section>
 
+<!-- RESOURCES / EDUCATION -->
+<section class="resources" id="resources">
+  <div class="section-inner">
+    <div class="section-kicker">Why lead-safe matters</div>
+    <h2>The education we <em>wish every Portland homeowner had.</em></h2>
+    <p class="section-lede">If your house was built before 1978, the paint underneath what you see today likely contains lead. Renovating incorrectly can put it into dust, soil, and the lungs of anyone in the house. Here's the plain-language version every Portland homeowner deserves.</p>
+
+    <div class="resources-grid">
+      <div>
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/GUizvEjR-0U?rel=0" title="Lead: Last Week Tonight with John Oliver (HBO)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p class="video-caption">
+          <strong>Watch first · 17 min</strong>
+          John Oliver, on HBO's <em>Last Week Tonight</em>, making lead poisoning make sense. It's funny, it's grim, it's the clearest explanation of why this work is not negotiable. If you haven't seen it, start here.
+        </p>
+      </div>
+
+      <div class="resource-list">
+        <a class="resource-card" href="resources/renovate-right-epa.pdf" target="_blank" rel="noopener">
+          <div class="kind">EPA Pamphlet · Required</div>
+          <div class="title">Renovate Right — Important Lead Hazard Information</div>
+          <div class="desc">The full colorized EPA brochure. By federal law, we hand this to you before any work begins on a pre-1978 home. Read it before we arrive.</div>
+        </a>
+
+        <a class="resource-card" href="https://www.epa.gov/lead/protect-your-family-sources-lead" target="_blank" rel="noopener">
+          <div class="kind">EPA · Homeowner Guide</div>
+          <div class="title">Protect Your Family From Sources of Lead</div>
+          <div class="desc">The EPA's homeowner handbook: where lead hides, how it hurts kids, what testing and cleanup actually look like.</div>
+        </a>
+
+        <a class="resource-card" href="https://www.epa.gov/lead/lead-renovation-repair-and-painting-program" target="_blank" rel="noopener">
+          <div class="kind">EPA · Program Detail</div>
+          <div class="title">Renovation, Repair &amp; Painting (RRP) Rule</div>
+          <div class="desc">The federal rule that governs everything we do on pre-1978 houses. Explains firm certification, worker training, and the required work practices.</div>
+        </a>
+
+        <a class="resource-card" href="https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/HEALTHYNEIGHBORHOODS/LEADPOISONING/Pages/index.aspx" target="_blank" rel="noopener">
+          <div class="kind">Oregon Health Authority</div>
+          <div class="title">Oregon Lead Poisoning Prevention</div>
+          <div class="desc">Free or low-cost blood-lead testing for kids, state-specific resources, and reporting if you suspect exposure. Oregon-only.</div>
+        </a>
+
+        <a class="resource-card" href="https://www.cdc.gov/lead-prevention/prevention/index.html" target="_blank" rel="noopener">
+          <div class="kind">CDC · Prevention</div>
+          <div class="title">Preventing Childhood Lead Poisoning</div>
+          <div class="desc">The CDC's plain-language guide for parents. What to ask your pediatrician. What safe blood-lead levels actually are.</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- GALLERY -->
 <section class="gallery" id="work">
   <div class="section-inner">
@@ -373,13 +449,13 @@ footer{background:var(--ink);color:var(--cream);padding:4rem 2rem 2rem}
       <div class="gallery-item feature"><img src="images/real/sor_01_2eb0243212b542b99cc7.jpg" alt="Royal blue Craftsman exterior repaint in Ladd's Addition"><div class="caption"><div class="loc">Ladd's Addition Craftsman</div><div class="year">'25 &middot; Exterior repaint</div></div></div>
       <div class="gallery-item tall"><img src="images/real/sor_new_10_ed62277827104.jpg" alt="Green Tudor with red trim in autumn"><div class="caption"><div class="loc">Autumn Tudor</div><div class="year">'24 &middot; Exterior</div></div></div>
       <div class="gallery-item"><img src="images/real/sor_new_08_827c24d4e9644.jpg" alt="Green Foursquare with red door and trim"><div class="caption"><div class="loc">NE PDX Foursquare</div><div class="year">'24 &middot; Exterior</div></div></div>
-      <div class="gallery-item"><img src="images/real/sor_08_983db6146a23405c80ff.png" alt="Teal Victorian in-progress"><div class="caption"><div class="loc">NW 25th Victorian</div><div class="year">'25 &middot; In progress</div></div></div>
+      <div class="gallery-item"><img src="images/real/sor_08_983db6146a23405c80ff.jpg" alt="Teal Victorian in-progress"><div class="caption"><div class="loc">NW 25th Victorian</div><div class="year">'25 &middot; In progress</div></div></div>
       <div class="gallery-item wide"><img src="images/real/sor_new_05_5fb12ff36a794.jpg" alt="Crew on scaffolding prepping an older Portland house"><div class="caption"><div class="loc">Crew on site</div><div class="year">'24 &middot; Prep work</div></div></div>
-      <div class="gallery-item"><img src="images/real/sor_07_5fe64854728949a1973a.png" alt="Hollywood District yellow Foursquare"><div class="caption"><div class="loc">Hollywood Foursquare</div><div class="year">'25 &middot; Before</div></div></div>
-      <div class="gallery-item"><img src="images/real/sor_09_990b6992ae1a42308435.png" alt="Forest green kitchen cabinet refinish"><div class="caption"><div class="loc">Interior Cabinets</div><div class="year">'24 &middot; Forest green</div></div></div>
+      <div class="gallery-item"><img src="images/real/sor_07_5fe64854728949a1973a.jpg" alt="Hollywood District yellow Foursquare"><div class="caption"><div class="loc">Hollywood Foursquare</div><div class="year">'25 &middot; Before</div></div></div>
+      <div class="gallery-item"><img src="images/real/sor_09_990b6992ae1a42308435.jpg" alt="Forest green kitchen cabinet refinish"><div class="caption"><div class="loc">Interior Cabinets</div><div class="year">'24 &middot; Forest green</div></div></div>
       <div class="gallery-item"><img src="images/real/sor_new_07_7a2fa001f8b24.jpg" alt="Gray kitchen island and cabinets"><div class="caption"><div class="loc">Kitchen Island</div><div class="year">'24 &middot; Interior</div></div></div>
-      <div class="gallery-item"><img src="images/real/sor_04_2e69e0ad01a84854bdd9.png" alt="White garden trellis and arbor"><div class="caption"><div class="loc">Garden Trellis</div><div class="year">'22 &middot; Exterior millwork</div></div></div>
-      <div class="gallery-item"><img src="images/real/sor_06_54cfdbf82e3b4a4d942d.png" alt="Olive and gray Craftsman with stone retaining wall"><div class="caption"><div class="loc">Fremont Craftsman</div><div class="year">'25 &middot; Exterior</div></div></div>
+      <div class="gallery-item"><img src="images/real/sor_04_2e69e0ad01a84854bdd9.jpg" alt="White garden trellis and arbor"><div class="caption"><div class="loc">Garden Trellis</div><div class="year">'22 &middot; Exterior millwork</div></div></div>
+      <div class="gallery-item"><img src="images/real/sor_06_54cfdbf82e3b4a4d942d.jpg" alt="Olive and gray Craftsman with stone retaining wall"><div class="caption"><div class="loc">Fremont Craftsman</div><div class="year">'25 &middot; Exterior</div></div></div>
       <div class="gallery-item"><img src="images/real/sor_02_4f9c62fa27f8475caa78.jpg" alt="Royal blue Craftsman porch detail"><div class="caption"><div class="loc">Ladd's Poplar</div><div class="year">'25 &middot; Porch detail</div></div></div>
     </div>
   </div>
