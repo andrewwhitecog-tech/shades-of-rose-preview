@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Shades of Rose Painting — editorial wordmark v2 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260" role="img" aria-label="Shades of Rose Painting — Est. 2001, Hillsboro Oregon">
+  <defs>
+    <linearGradient id="petalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C75268"/>
+      <stop offset="100%" stop-color="#7A1F2F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Stylized rose monogram — more abstract and elegant -->
+  <g transform="translate(130,130)">
+    <!-- Outer airy ring -->
+    <circle cx="0" cy="0" r="78" fill="none" stroke="#B08860" stroke-width="0.8" opacity="0.45"/>
+    <!-- Inner filled ring -->
+    <circle cx="0" cy="0" r="62" fill="none" stroke="#7A1F2F" stroke-width="1.5" opacity="0.7"/>
+    <!-- Rose spiral as overlapping tear-drop petals rotating from center -->
+    <g fill="url(#petalGrad)">
+      <g opacity="0.85">
+        <ellipse cx="0" cy="-30" rx="14" ry="26" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-30" rx="14" ry="26" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-30" rx="14" ry="26" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-30" rx="14" ry="26" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-30" rx="14" ry="26" transform="rotate(288)"/>
+      </g>
+      <!-- Inner tight bud -->
+      <g opacity="0.95">
+        <ellipse cx="0" cy="-14" rx="7" ry="12" transform="rotate(36)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="12" transform="rotate(108)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="12" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="12" transform="rotate(252)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="12" transform="rotate(324)"/>
+      </g>
+      <circle cx="0" cy="0" r="6" fill="#F5EFE6"/>
+    </g>
+  </g>
+
+  <!-- Main wordmark -->
+  <g transform="translate(240,115)">
+    <text x="0" y="0" font-family="'Cormorant Garamond', 'Playfair Display', Georgia, serif" font-weight="500" font-size="64" letter-spacing="2" fill="#1F1519">SHADES OF ROSE</text>
+    <line x1="0" y1="18" x2="600" y2="18" stroke="#B08860" stroke-width="0.8" opacity="0.65"/>
+    <text x="0" y="48" font-family="'Inter', 'Helvetica Neue', sans-serif" font-weight="500" font-size="16" letter-spacing="11" fill="#7A1F2F">P A I N T I N G</text>
+    <text x="600" y="48" font-family="'Inter', sans-serif" font-weight="500" font-size="13" letter-spacing="2" fill="#7A6B5E" text-anchor="end" font-style="italic">est. 2001 &#183; Hillsboro, OR</text>
+  </g>
+</svg>
